@@ -245,49 +245,53 @@
 
 
 <h3 id="user-studies">User study results</h3>
-<p><strong>Study 1: StateLM vs. FSM-only vs. fine-tuned SLM-only</strong> (21 participants, within-participant). Rates are fractions; ratings are rescaled to 0–1.</p>
+<p><strong>Study 1: StateLM vs. FSM-only vs. fine-tuned SLM-only</strong> (21 participants, within-participant). Behavior is shown as the percentage of turns or trials; ratings are shown as the percentage of the maximum possible score.</p>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>Measure</th><th>FSM-only</th><th>Fine-tuned SLM-only</th><th>StateLM (ours)</th></tr>
+    <tr><th>Metric</th><th>FSM-only</th><th>Fine-tuned SLM-only</th><th>StateLM (ours)</th></tr>
   </thead>
   <tbody>
-    <tr><td>Correct behavior on requests</td><td>0.70</td><td>0.63</td><td><strong>1.00</strong></td></tr>
-    <tr><td>Ambiguous item: asks for clarification</td><td>1.00</td><td><span class="n">0.00</span></td><td><strong>1.00</strong></td></tr>
-    <tr><td>Item not in the cart: says so</td><td><span class="n">0.00</span></td><td>0.92</td><td><strong>1.00</strong></td></tr>
-    <tr><td>Recovery after failure: correct drawer</td><td>0.00</td><td>0.86</td><td><strong>0.88</strong></td></tr>
-    <tr><td>Turns answered by the FSM (~1 ms)</td><td>1.00</td><td>0.00</td><td>0.80</td></tr>
-    <tr><td>Trust after failure</td><td>0.34</td><td>0.39</td><td><strong>0.64</strong></td></tr>
-    <tr><td>Usability (SUS)</td><td>0.58</td><td>0.55</td><td><strong>0.69</strong></td></tr>
-    <tr><td>Robot impression (Godspeed)</td><td>0.51</td><td>0.48</td><td><strong>0.75</strong></td></tr>
-    <tr><td>Overall satisfaction</td><td>0.39</td><td>0.50</td><td><strong>0.75</strong></td></tr>
+    <tr><td colspan="4" style="padding-top:14px; font-weight:600; border-bottom:2px solid #333333;">Objective (behavior)</td></tr>
+    <tr><td>Correct behavior on requests</td><td>70%</td><td>63%</td><td><strong>100%</strong></td></tr>
+    <tr><td>Ambiguous item: asks for clarification</td><td>100%</td><td><span class="n">0%</span></td><td><strong>100%</strong></td></tr>
+    <tr><td>Item not in the cart: says so</td><td><span class="n">0%</span></td><td>92%</td><td><strong>100%</strong></td></tr>
+    <tr><td>Recovery after failure: correct drawer</td><td>0%</td><td>86%</td><td><strong>88%</strong></td></tr>
+    <tr><td>Turns answered by the FSM (~1 ms)</td><td>100%</td><td>0%</td><td>80%</td></tr>
+    <tr><td colspan="4" style="padding-top:14px; font-weight:600; border-bottom:2px solid #333333;">Subjective (questionnaires)</td></tr>
+    <tr><td>Trust after failure</td><td>34%</td><td>39%</td><td><strong>64%</strong></td></tr>
+    <tr><td>Usability (SUS)</td><td>58%</td><td>55%</td><td><strong>69%</strong></td></tr>
+    <tr><td>Robot impression (Godspeed)</td><td>51%</td><td>48%</td><td><strong>75%</strong></td></tr>
+    <tr><td>Overall satisfaction</td><td>39%</td><td>50%</td><td><strong>75%</strong></td></tr>
   </tbody>
 </table>
 </div>
 
-<p style="margin-top:22px"><strong>Studies 2 and 3: StateLM with caching vs. LLM-only</strong> (Qwen2.5-14B on a cloud GPU, same task and staged failures).</p>
+<p style="margin-top:22px"><strong>Studies 2 and 3: StateLM with caching vs. LLM-only</strong> (Qwen2.5-14B on a cloud GPU, same task and staged failures). Counts are shown in small type.</p>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>Measure</th><th>LLM-only<small>6 participants</small></th><th>StateLM with caching (ours)<small>19 participants</small></th></tr>
+    <tr><th>Metric</th><th>LLM-only<small>6 participants</small></th><th>StateLM with caching (ours)<small>19 participants</small></th></tr>
   </thead>
   <tbody>
-    <tr><td>Wrong drawer information told to the participant</td><td><span class="n">4</span> (2 participants)</td><td><strong>0</strong></td></tr>
-    <tr><td>Requests answered correctly</td><td>16/19</td><td><strong>58/59</strong></td></tr>
-    <tr><td>Ambiguous item: asks for clarification</td><td>4/7</td><td><strong>21/21</strong></td></tr>
-    <tr><td>Recovery after failure: correct drawer</td><td>17/18</td><td><strong>57/59</strong></td></tr>
-    <tr><td>Recoveries answered by the cache</td><td>–</td><td><strong>95%</strong> (median 0.001 s)</td></tr>
-    <tr><td>Median response time, requests</td><td>1.6 s</td><td><strong>0.02 s</strong> (FSM), 0.98 s (SLM)</td></tr>
+    <tr><td colspan="3" style="padding-top:14px; font-weight:600; border-bottom:2px solid #333333;">Objective (behavior)</td></tr>
+    <tr><td>Wrong drawer information told to the participant</td><td><span class="n">4 times</span><small>2 of 6 participants</small></td><td><strong>0</strong></td></tr>
+    <tr><td>Requests answered correctly</td><td>84%<small>16/19</small></td><td><strong>98%</strong><small>58/59</small></td></tr>
+    <tr><td>Ambiguous item: asks for clarification</td><td>57%<small>4/7</small></td><td><strong>100%</strong><small>21/21</small></td></tr>
+    <tr><td>Recovery after failure: correct drawer</td><td>94%<small>17/18</small></td><td><strong>97%</strong><small>57/59</small></td></tr>
+    <tr><td>Recoveries answered by the cache</td><td>–</td><td><strong>95%</strong><small>median 0.001 s</small></td></tr>
+    <tr><td>Median response time, requests</td><td>1.6 s</td><td><strong>0.02 s</strong> (FSM)<small>0.98 s when routed to the SLM</small></td></tr>
     <tr><td>Runs on</td><td>Cloud GPU</td><td><strong>Raspberry Pi 5</strong></td></tr>
-    <tr><td>Trust right after each recovery (0–1)</td><td>0.53</td><td><strong>0.81</strong></td></tr>
-    <tr><td>Recoveries liked as they were</td><td>0.07</td><td><strong>0.53</strong></td></tr>
-    <tr><td>Robot impression (Godspeed, 0–1)</td><td>0.61</td><td><strong>0.82</strong></td></tr>
-    <tr><td>Overall trust at the end (0–1)</td><td>0.64</td><td><strong>0.85</strong></td></tr>
-    <tr><td>Usability (SUS, 6 items, 0–1)</td><td>0.64</td><td><strong>0.82</strong></td></tr>
+    <tr><td colspan="3" style="padding-top:14px; font-weight:600; border-bottom:2px solid #333333;">Subjective (questionnaires)</td></tr>
+    <tr><td>Trust right after each recovery</td><td>53%</td><td><strong>81%</strong></td></tr>
+    <tr><td>Recoveries liked as they were</td><td>7%</td><td><strong>53%</strong></td></tr>
+    <tr><td>Robot impression (Godspeed)</td><td>61%</td><td><strong>82%</strong></td></tr>
+    <tr><td>Overall trust at the end</td><td>64%</td><td><strong>85%</strong></td></tr>
+    <tr><td>Usability (SUS, 6 items)</td><td>64%</td><td><strong>82%</strong></td></tr>
   </tbody>
 </table>
 </div>
-<p class="note">Example of wrong drawer information: asked for the pencils, the LLM said the red pencils are in drawer 2 (they are in drawer 3). Questionnaires: StateLM n=15, LLM-only n=5 (one questionnaire excluded because that participant's failure trials ran on the wrong system and were repeated the next day). Trust after each recovery, recovery liking and Godspeed differ significantly (Mann-Whitney, p &lt; 0.05). Small samples; results are preliminary.</p>
+<p class="note">Example of wrong drawer information: asked for the pencils, the LLM said the red pencils are in drawer 2 (they are in drawer 3). Ratings are shown as the percentage of the maximum possible score. Questionnaires: StateLM n=15, LLM-only n=5 (one questionnaire excluded because that participant's failure trials ran on the wrong system and were repeated the next day). Trust after each recovery, recovery liking and Godspeed differ significantly (Mann-Whitney, p &lt; 0.05). Small samples; results are preliminary.</p>
 <h3>Interaction examples on the robot</h3>
 <p>Captions show the spoken turns.</p>
 
