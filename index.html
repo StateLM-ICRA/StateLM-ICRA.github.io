@@ -175,7 +175,7 @@
 </figure>
 
 <h2>Evaluation</h2>
-<p>We evaluated StateLM offline and online. Offline: on the RFM-HRI dataset, a physical human-robot interaction corpus recorded on hospital and lab crash carts. Online: in a user study on a physical crash cart, with all models running on a Raspberry Pi 5.</p>
+<p>We evaluated StateLM offline and online. Offline: on the RFM-HRI dataset, a physical human-robot interaction corpus recorded on hospital and lab crash carts. Online: in three user studies on a physical crash cart; StateLM, FSM-only and fine-tuned SLM-only ran on a Raspberry Pi 5, and the LLM-only baseline ran on a cloud GPU.</p>
 
 <div class="table-wrap">
 <table>
@@ -190,7 +190,7 @@
     <tr>
       <td><strong>Setting</strong></td>
       <td>RFM-HRI crash-cart corpus; participant-held-out 5-fold cross-validation</td>
-      <td>Study 1: within-participant, 21 participants.<br>Study 2: StateLM with online caching, 19 participants.<br>Study 3: LLM-only baseline, 6 participants.<br>Lab crash cart; models run on a Raspberry Pi 5 (Study 3: language model on a cloud GPU)</td>
+      <td>Study 1: within-participant, 21 participants.<br>Study 2: StateLM with online caching, 19 participants.<br>Study 3: LLM-only baseline, 6 participants.<br>Lab crash cart; models run on a Raspberry Pi 5 (Study 3: LLM on a cloud GPU)</td>
     </tr>
     <tr>
       <td><strong>Independent variable</strong></td>
@@ -205,7 +205,7 @@
     <tr>
       <td><strong>Trials</strong></td>
       <td>RFM-HRI dataset: 200 clean samples from 41 participants</td>
-      <td>Study 1: 360 trials (StateLM, FSM-only, SLM-only), including item requests and staged-failure recovery trials.<br>Study 2: 151 trials (92 requests, 59 recovery trials). Study 3: 40 trials (22 requests, 18 recovery trials)</td>
+      <td>SStudy 1: 360 trials (StateLM, FSM-only, fine-tuned SLM-only), including item requests and staged-failure recovery trials.<br>Study 2: 151 trials (92 requests, 59 recovery trials). Study 3: 40 trials (22 requests, 18 recovery trials)</td>
     </tr>
   </tbody>
 </table>
@@ -245,11 +245,11 @@
 
 
 <h3 id="user-studies">User study results</h3>
-<p><strong>Study 1: StateLM vs. FSM-only vs. SLM-only</strong> (21 participants, within-participant). Rates are fractions; ratings are rescaled to 0–1.</p>
+<p><strong>Study 1: StateLM vs. FSM-only vs. fine-tuned SLM-only</strong> (21 participants, within-participant). Rates are fractions; ratings are rescaled to 0–1.</p>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>Measure</th><th>FSM-only</th><th>SLM-only</th><th>StateLM (ours)</th></tr>
+    <tr><th>Measure</th><th>FSM-only</th><th>Fine-tuned SLM-only</th><th>StateLM (ours)</th></tr>
   </thead>
   <tbody>
     <tr><td>Correct behavior on requests</td><td>0.70</td><td>0.63</td><td><strong>1.00</strong></td></tr>
@@ -265,11 +265,11 @@
 </table>
 </div>
 
-<p style="margin-top:22px"><strong>Studies 2 and 3: StateLM with caching vs. Language model only</strong> (Qwen2.5-14B on a cloud GPU, same task and staged failures).</p>
+<p style="margin-top:22px"><strong>Studies 2 and 3: StateLM with caching vs. LLM-only</strong> (Qwen2.5-14B on a cloud GPU, same task and staged failures).</p>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>Measure</th><th>Language model only<small>6 participants</small></th><th>StateLM with caching (ours)<small>19 participants</small></th></tr>
+    <tr><th>Measure</th><th>LLM-only<small>6 participants</small></th><th>StateLM with caching (ours)<small>19 participants</small></th></tr>
   </thead>
   <tbody>
     <tr><td>Wrong drawer information told to the participant</td><td><span class="n">4</span> (2 participants)</td><td><strong>0</strong></td></tr>
@@ -287,7 +287,7 @@
   </tbody>
 </table>
 </div>
-<p class="note">Example of wrong drawer information: asked for the pencils, the language model said the red pencils are in drawer 2 (they are in drawer 3). Questionnaires: StateLM n=15, Language model only n=5 (one questionnaire excluded because that participant's failure trials ran on the wrong system and were repeated the next day). Trust after each recovery, recovery liking and Godspeed differ significantly (Mann-Whitney, p &lt; 0.05). Small samples; results are preliminary.</p>
+<p class="note">Example of wrong drawer information: asked for the pencils, the LLM said the red pencils are in drawer 2 (they are in drawer 3). Questionnaires: StateLM n=15, LLM-only n=5 (one questionnaire excluded because that participant's failure trials ran on the wrong system and were repeated the next day). Trust after each recovery, recovery liking and Godspeed differ significantly (Mann-Whitney, p &lt; 0.05). Small samples; results are preliminary.</p>
 <h3>Interaction examples on the robot</h3>
 <p>Captions show the spoken turns.</p>
 
